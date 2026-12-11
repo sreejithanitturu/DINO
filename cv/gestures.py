@@ -2,6 +2,9 @@ from pathlib import Path
 from time import monotonic_ns
 
 import cv2
+import pyautogui
+
+pyautogui.PAUSE = 0.01
 import mediapipe as mp
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
@@ -15,7 +18,7 @@ options = vision.HandLandmarkerOptions(
 jump_count = 0
 ducking = False
 ready_time = None
-jump_window_ms = 350
+jump_window_ms = 900
 with vision.HandLandmarker.create_from_options(options) as tracker:
     camera = cv2.VideoCapture(0)
     try:
@@ -63,6 +66,8 @@ with vision.HandLandmarker.create_from_options(options) as tracker:
             elif label == "HIGH" and ready_time is not None:
                 if time_ms - ready_time <= jump_window_ms:
                     jump_count += 1
+                    pyautogui.keyUp("down")
+                    pyautogui.press("space")
                     print("jump", flush=True)
                 ready_time = None
 
@@ -70,8 +75,10 @@ with vision.HandLandmarker.create_from_options(options) as tracker:
             if should_duck != ducking:
                 ducking = should_duck
                 if ducking:
+                    pyautogui.keyDown("down")
                     print("duck_on", flush=True)
                 else:
+                    pyautogui.keyUp("down")
                     print("duck_off", flush=True)           
             label = f"{label}   Jumps: {jump_count}"          
             cv2.putText(frame, label, (20, 45), cv2.FONT_HERSHEY_SIMPLEX,
@@ -80,6 +87,7 @@ with vision.HandLandmarker.create_from_options(options) as tracker:
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
     finally:
+        pyautogui.keyUp("down")
         camera.release()
         cv2.destroyAllWindows()
 
