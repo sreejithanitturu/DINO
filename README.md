@@ -149,4 +149,4 @@ To stop the camera, click its preview and press **Q**, or press **Control + C** 
 This project combines Java game development with Python computer vision and gesture input. Both contributors worked together to bring the game and camera controls into a playable project.
 
 - **Sreejitha — [@sreejithanitturu](https://github.com/sreejithanitturu)**
-- **[@abigail7030](https://github.com/abigail7030)**
+- **Abigail - [@abigail7030](https://github.com/abigail7030)**
