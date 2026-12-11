@@ -1,6 +1,7 @@
 # DINO — Wrist-Controlled Dinosaur Game
 
-A dinosaur runner built by **[Sreejitha (@sreejithanitturu)](https://github.com/sreejithanitturu)** and **[@abigail7030](https://github.com/abigail7030)**. Play using your keyboard or control the dinosaur with your wrist through a webcam.
+A dinosaur runner built by **[Sreejitha (@sreejithanitturu)](https://github.com/sreejithanitturu)** and **[Abigail (@abigail7030)](https://github.com/abigail7030)**. Play using your keyboard or control the dinosaur with your wrist through a webcam.
+
 
 The game runs in Java Swing. A Python computer-vision script tracks your wrist with MediaPipe, detects jump and duck gestures, and sends keyboard input to the game using PyAutoGUI.
 
